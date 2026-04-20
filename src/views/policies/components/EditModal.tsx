@@ -5,17 +5,19 @@ import { useImmer } from 'use-immer';
 
 import { k8sUpdate } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  AlertVariant,
-  Button,
-  ButtonType,
-  ButtonVariant,
-  Modal,
-  Stack,
-  StackItem,
+	ActionList,
+	ActionListItem,
+	Alert,
+	AlertVariant,
+	Button,
+	ButtonType,
+	ButtonVariant,
+	Stack,
+	StackItem
 } from '@patternfly/react-core';
+import {
+	Modal
+} from '@patternfly/react-core/deprecated';
 import { V1NodeNetworkConfigurationPolicy } from '@types';
 import PolicyForm from '@utils/components/PolicyForm/PolicyForm';
 

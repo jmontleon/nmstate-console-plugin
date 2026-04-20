@@ -4,16 +4,18 @@ import { EnactmentStatuses } from 'src/views/policies/constants';
 
 import { RedExclamationCircleIcon } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  ExpandableSection,
-  Modal,
-  Tab,
-  Tabs,
-  TabTitleIcon,
-  TabTitleText,
+	ExpandableSection,
+	Tab,
+	Tabs,
+	TabTitleIcon,
+	TabTitleText
 } from '@patternfly/react-core';
+import {
+	Modal
+} from '@patternfly/react-core/deprecated';
 import { CheckIcon, CloseIcon, HourglassHalfIcon, InProgressIcon } from '@patternfly/react-icons';
-import { global_danger_color_200 as dangerColor } from '@patternfly/react-tokens/dist/js/global_danger_color_200';
-import { global_success_color_200 as successColor } from '@patternfly/react-tokens/dist/js/global_success_color_200';
+import { t_temp_dev_tbd as dangerColor /* CODEMODS: you should update this color token, original v5 token was global_danger_color_200 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
+import { t_temp_dev_tbd as successColor /* CODEMODS: you should update this color token, original v5 token was global_success_color_200 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
 import { V1beta1NodeNetworkConfigurationEnactment, V1NodeNetworkConfigurationPolicy } from '@types';
 
 import { categorizeEnactments, findConditionType } from '../utils';

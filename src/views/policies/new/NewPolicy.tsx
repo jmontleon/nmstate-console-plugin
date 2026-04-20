@@ -14,7 +14,6 @@ import {
   ButtonType,
   ButtonVariant,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import {
@@ -82,7 +81,7 @@ const NewPolicy: FC = () => {
   };
 
   return (
-    <PageSection className="new-policy-content" variant={PageSectionVariants.light}>
+    <PageSection hasBodyWrapper={false} className="new-policy-content" >
       <Title className="new-policy-content__h1" headingLevel="h1">
         {t('Create NodeNetworkConfigurationPolicy')}
 

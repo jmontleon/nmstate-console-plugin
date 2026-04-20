@@ -18,7 +18,7 @@ import {
   NumberInput,
   Popover,
   Radio,
-  Text,
+  Content,
   TextInput,
   ValidatedOptions,
 } from '@patternfly/react-core';
@@ -375,7 +375,7 @@ const PolicyInterface: FC<PolicyInterfaceProps> = ({
         <FormGroup fieldId={`policy-interface-stp-${id}`}>
           <Checkbox
             label={
-              <Text>
+              <Content component="p">
                 {t('Enable STP')}{' '}
                 {isInterfaceCreated && (
                   <Popover
@@ -385,7 +385,7 @@ const PolicyInterface: FC<PolicyInterfaceProps> = ({
                     <HelpIcon />
                   </Popover>
                 )}
-              </Text>
+              </Content>
             }
             id={`policy-interface-stp-${id}`}
             isChecked={policyInterface?.bridge?.options?.stp?.enabled !== false}

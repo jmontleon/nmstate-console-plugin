@@ -1,6 +1,12 @@
 import React, { FC } from 'react';
 
-import { Modal, PageSection, PageSectionVariants, Title } from '@patternfly/react-core';
+import {
+	PageSection,
+	Title
+} from '@patternfly/react-core';
+import {
+	Modal
+} from '@patternfly/react-core/deprecated';
 import { NodeNetworkConfigurationInterface } from '@types';
 import { useNMStateTranslation } from '@utils/hooks/useNMStateTranslation';
 
@@ -70,7 +76,7 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface, onClose 
           ))}
         </ul>
       </div>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection hasBodyWrapper={false} >
         <SelectedTabComponent selectedInterface={selectedInterface} />
       </PageSection>
     </Modal>

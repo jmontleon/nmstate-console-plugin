@@ -9,16 +9,18 @@ import { useImmer } from 'use-immer';
 import { IoK8sApiCoreV1Node } from '@kubevirt-ui/kubevirt-api/kubernetes/models';
 import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  ActionGroup,
-  Alert,
-  AlertVariant,
-  Button,
-  ButtonType,
-  ButtonVariant,
-  Form,
-  Modal,
-  ModalVariant,
+	ActionGroup,
+	Alert,
+	AlertVariant,
+	Button,
+	ButtonType,
+	ButtonVariant,
+	Form
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { V1beta1NodeNetworkConfigurationEnactment, V1NodeNetworkConfigurationPolicy } from '@types';
 
 import LabelsList from './components/LabelList';

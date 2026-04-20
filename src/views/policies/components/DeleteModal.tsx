@@ -6,19 +6,21 @@ import { useNMStateTranslation } from 'src/utils/hooks/useNMStateTranslation';
 
 import { k8sDelete } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  AlertVariant,
-  Button,
-  ButtonType,
-  ButtonVariant,
-  FormGroup,
-  Modal,
-  Stack,
-  StackItem,
-  TextInput,
+	ActionList,
+	ActionListItem,
+	Alert,
+	AlertVariant,
+	Button,
+	ButtonType,
+	ButtonVariant,
+	FormGroup,
+	Stack,
+	StackItem,
+	TextInput
 } from '@patternfly/react-core';
+import {
+	Modal
+} from '@patternfly/react-core/deprecated';
 import { V1NodeNetworkConfigurationPolicy } from '@types';
 import ExternalLink from '@utils/components/ExternalLink/ExternalLink';
 import { getResourceUrl } from '@utils/helpers';

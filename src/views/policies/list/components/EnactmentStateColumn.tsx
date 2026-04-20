@@ -5,8 +5,8 @@ import { EnactmentStatuses } from 'src/views/policies/constants';
 import { RedExclamationCircleIcon } from '@openshift-console/dynamic-plugin-sdk';
 import { Button, ButtonVariant, Stack, StackItem } from '@patternfly/react-core';
 import { CheckIcon, CloseIcon, HourglassHalfIcon, InProgressIcon } from '@patternfly/react-icons';
-import { global_danger_color_200 as dangerColor } from '@patternfly/react-tokens/dist/js/global_danger_color_200';
-import { global_success_color_200 as successColor } from '@patternfly/react-tokens/dist/js/global_success_color_200';
+import { t_temp_dev_tbd as dangerColor /* CODEMODS: you should update this color token, original v5 token was global_danger_color_200 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
+import { t_temp_dev_tbd as successColor /* CODEMODS: you should update this color token, original v5 token was global_success_color_200 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd";
 import { V1beta1NodeNetworkConfigurationEnactment } from '@types';
 
 import { categorizeEnactments } from './utils';

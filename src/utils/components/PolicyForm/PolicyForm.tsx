@@ -3,7 +3,7 @@ import { Trans } from 'react-i18next';
 import { useNMStateTranslation } from 'src/utils/hooks/useNMStateTranslation';
 import { Updater } from 'use-immer';
 
-import { Button, Form, FormGroup, Popover, Text, TextInput } from '@patternfly/react-core';
+import { Button, Form, FormGroup, Popover, Content, TextInput } from '@patternfly/react-core';
 import { HelpIcon, PlusCircleIcon } from '@patternfly/react-icons';
 import {
   InterfaceType,
@@ -77,14 +77,14 @@ const PolicyForm: FC<PolicyFormProps> = ({ policy, setPolicy, createForm = false
             }}
           />
           <FormGroup fieldId="text">
-            <Text>
+            <Content component="p">
               <Trans t={t} ns="plugin__nmstate-console-plugin">
                 Node network is configured and managed by NM state. Create a node network
                 configuration policy to describe the requested network configuration on your nodes
                 in the cluster. The node network configuration enactment reports the netwrok
                 policies enacted upon each node.
               </Trans>
-            </Text>
+            </Content>
           </FormGroup>
           <FormGroup fieldId="apply-selector">
             <ApplySelectorCheckbox
@@ -125,7 +125,7 @@ const PolicyForm: FC<PolicyFormProps> = ({ policy, setPolicy, createForm = false
         />
       </FormGroup>
       <div>
-        <Text className="pf-u-primary-color-100 pf-u-font-weight-bold pf-u-font-size-lg">
+        <Content component="p" className="pf-u-primary-color-100 pf-u-font-weight-bold pf-u-font-size-lg">
           {t('Policy Interface(s)')}{' '}
           <Popover
             aria-label={'Help'}
@@ -135,18 +135,18 @@ const PolicyForm: FC<PolicyFormProps> = ({ policy, setPolicy, createForm = false
           >
             <HelpIcon />
           </Popover>
-        </Text>
-        <Text className="policy-form-content__add-new-interface pf-u-mt-md">
-          <Button
+        </Content>
+        <Content component="p" className="policy-form-content__add-new-interface pf-u-mt-md">
+          <Button icon={<PlusCircleIcon />}
             className="pf-m-link--align-left pf-u-ml-md"
             onClick={addNewInterface}
             type="button"
             variant="link"
           >
-            <PlusCircleIcon />{' '}
+            {' '}
             <span className="pf-u-ml-sm">{t('Add another interface to the policy')}</span>
           </Button>
-        </Text>
+        </Content>
         <PolicyInterfacesExpandable policy={policy} setPolicy={setPolicy} createForm={createForm} />
       </div>
       {isOVSBridge && <PolicyFormOVSBridgeMapping policy={policy} setPolicy={setPolicy} />}

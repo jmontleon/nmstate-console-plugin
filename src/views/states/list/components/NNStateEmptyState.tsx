@@ -6,11 +6,10 @@ import { useNMStateTranslation } from '@utils/hooks/useNMStateTranslation';
 const NNStateEmptyState: FC = () => {
   const { t } = useNMStateTranslation();
   return (
-    <EmptyState variant={EmptyStateVariant.full}>
-      <Title headingLevel="h5" size="lg">
+    <EmptyState titleText={<Title headingLevel="h5" size="lg">
         {t('No NodeNetworkStates found')}
-      </Title>
-    </EmptyState>
+      </Title>} variant={EmptyStateVariant.full}>
+      </EmptyState>
   );
 };
 

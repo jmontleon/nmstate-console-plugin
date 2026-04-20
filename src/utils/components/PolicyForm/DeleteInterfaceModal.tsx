@@ -3,14 +3,16 @@ import { Trans } from 'react-i18next';
 import { useNMStateTranslation } from 'src/utils/hooks/useNMStateTranslation';
 
 import {
-  ActionList,
-  ActionListItem,
-  Button,
-  ButtonVariant,
-  Modal,
-  Stack,
-  StackItem,
+	ActionList,
+	ActionListItem,
+	Button,
+	ButtonVariant,
+	Stack,
+	StackItem
 } from '@patternfly/react-core';
+import {
+	Modal
+} from '@patternfly/react-core/deprecated';
 import { NodeNetworkConfigurationInterface } from '@types';
 
 import { capitalizeFirstLetter } from './utils';
