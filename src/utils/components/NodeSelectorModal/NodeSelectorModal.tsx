@@ -17,6 +17,8 @@ import {
   ButtonVariant,
   Form,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 import { V1beta1NodeNetworkConfigurationEnactment, V1NodeNetworkConfigurationPolicy } from '@types';
@@ -106,8 +108,9 @@ const NodeSelectorModal: FC<NodeSelectorModalProps> = ({ policy, isOpen, onClose
       isOpen={isOpen}
       variant={ModalVariant.small}
       className="ocs-modal"
-      title={t('Node Selector')}
     >
+      <ModalHeader title={t('Node Selector')} />
+      <ModalBody>
       <Form>
         <LabelsList model={nodes?.length !== 0 && NodeModel} onLabelAdd={onSelectorLabelAdd}>
           {selectorLabels.length > 0 && (
@@ -140,7 +143,7 @@ const NodeSelectorModal: FC<NodeSelectorModalProps> = ({ policy, isOpen, onClose
           </Alert>
         )}
 
-        <ActionGroup className="pf-v5-c-form">
+        <ActionGroup className="pf-v6-c-form">
           <Button type={ButtonType.submit} variant={ButtonVariant.primary} onClick={onSave}>
             {t('Save')}
           </Button>
@@ -149,6 +152,7 @@ const NodeSelectorModal: FC<NodeSelectorModalProps> = ({ policy, isOpen, onClose
           </Button>
         </ActionGroup>
       </Form>
+      </ModalBody>
     </Modal>
   );
 };

@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
 
-import { Modal, PageSection, PageSectionVariants, Title } from '@patternfly/react-core';
+import { Modal, ModalBody, ModalFooter, ModalHeader, PageSection, Title } from '@patternfly/react-core';
 import { NodeNetworkConfigurationInterface } from '@types';
 import { useNMStateTranslation } from '@utils/hooks/useNMStateTranslation';
 
@@ -42,37 +42,39 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface, onClose 
       isOpen={!!selectedInterface}
       onClose={onClose}
       disableFocusTrap
-      header={<Title headingLevel="h2">{selectedInterface?.name}</Title>}
       data-test="interface-drawer"
-      footer={
-        selectedTab === 'drawer-yaml' && (
-          <InterfaceDrawerYAMLFooter selectedInterface={selectedInterface} />
-        )
-      }
     >
-      <div className="co-m-horizontal-nav pf-u-px-md">
-        <ul className="co-m-horizontal-nav__menu">
-          {Tabs.map((tab) => (
-            <li
-              key={tab.id}
-              className={`co-m-horizontal-nav__menu-item ${
-                selectedTab === tab.id ? 'co-m-horizontal-nav-item--active' : ''
-              }`}
-              data-test={`horizontal-tab-${tab.id}`}
-            >
-              <a
-                data-test-id="horizontal-link-Details"
-                href={`${location.pathname}${location.search}#${tab.id}`}
+      <ModalHeader><Title headingLevel="h2">{selectedInterface?.name}</Title></ModalHeader>
+      <ModalBody>
+        <div className="co-m-horizontal-nav pf-u-px-md">
+          <ul className="co-m-horizontal-nav__menu">
+            {Tabs.map((tab) => (
+              <li
+                key={tab.id}
+                className={`co-m-horizontal-nav__menu-item ${
+                  selectedTab === tab.id ? 'co-m-horizontal-nav-item--active' : ''
+                }`}
+                data-test={`horizontal-tab-${tab.id}`}
               >
-                {tab.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <PageSection variant={PageSectionVariants.light}>
-        <SelectedTabComponent selectedInterface={selectedInterface} />
-      </PageSection>
+                <a
+                  data-test-id="horizontal-link-Details"
+                  href={`${location.pathname}${location.search}#${tab.id}`}
+                >
+                  {tab.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <PageSection variant="secondary">
+          <SelectedTabComponent selectedInterface={selectedInterface} />
+        </PageSection>
+      </ModalBody>
+      {selectedTab === 'drawer-yaml' && (
+        <ModalFooter>
+          <InterfaceDrawerYAMLFooter selectedInterface={selectedInterface} />
+        </ModalFooter>
+      )}
     </Modal>
   );
 };

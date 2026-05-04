@@ -7,8 +7,8 @@ import {
   DescriptionListDescription,
   DescriptionListGroup,
   DescriptionListTerm,
+  Page,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import { NodeNetworkConfigurationInterface, V1NodeNetworkConfigurationPolicy } from '@types';
@@ -31,8 +31,8 @@ const PolicyDetailsPage: FC<PolicyDetailsPageProps> = ({ obj: policy }) => {
   const description = policy?.metadata?.annotations?.['description'];
 
   return (
-    <div>
-      <PageSection variant={PageSectionVariants.light}>
+    <Page>
+      <PageSection variant="secondary">
         <Title headingLevel="h2" className="co-section-heading">
           {t('Policy details')}
         </Title>
@@ -113,7 +113,7 @@ const PolicyDetailsPage: FC<PolicyDetailsPageProps> = ({ obj: policy }) => {
           )}
         </DescriptionList>
       </PageSection>
-    </div>
+    </Page>
   );
 };
 

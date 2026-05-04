@@ -13,6 +13,9 @@ import {
   ButtonType,
   ButtonVariant,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   Stack,
   StackItem,
 } from '@patternfly/react-core';
@@ -55,8 +58,14 @@ const EditModal: FC<EditModalProps> = ({ closeModal, isOpen, policy }) => {
       onClose={closeModal}
       variant={'small'}
       position="top"
-      title={t('Edit NodeNetworkConfigurationPolicy')}
-      footer={
+      isOpen={isOpen}
+      id="edit-modal"
+    >
+      <ModalHeader title={t('Edit NodeNetworkConfigurationPolicy')} />
+      <ModalBody>
+        <PolicyForm policy={editablePolicy} setPolicy={setEditablePolicy} formId="edit-policy-form" />
+      </ModalBody>
+      <ModalFooter>
         <Stack className="edit-modal-footer pf-u-flex-fill" hasGutter>
           {error && (
             <StackItem>
@@ -96,11 +105,7 @@ const EditModal: FC<EditModalProps> = ({ closeModal, isOpen, policy }) => {
             </ActionList>
           </StackItem>
         </Stack>
-      }
-      isOpen={isOpen}
-      id="edit-modal"
-    >
-      <PolicyForm policy={editablePolicy} setPolicy={setEditablePolicy} formId="edit-policy-form" />
+      </ModalFooter>
     </Modal>
   );
 };

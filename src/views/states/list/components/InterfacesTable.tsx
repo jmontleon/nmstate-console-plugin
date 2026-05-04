@@ -37,19 +37,18 @@ const InterfacesTable: FC<InterfacesTableProps> = ({
           ))}
         </Tr>
       </Thead>
-      <Tbody>
-        {Object.keys(interfacesByType)
+      {Object.keys(interfacesByType)
           .sort()
           .map((interfaceType) => (
-            <InterfacesTypeSection
-              key={interfaceType}
-              interfaceType={interfaceType}
-              interfaces={interfacesByType[interfaceType]}
-              nodeNetworkState={nodeNetworkState}
-              expandAll={expandAll}
-            />
+            <Tbody key={interfaceType}>
+              <InterfacesTypeSection
+                interfaceType={interfaceType}
+                interfaces={interfacesByType[interfaceType]}
+                nodeNetworkState={nodeNetworkState}
+                expandAll={expandAll}
+              />
+            </Tbody>
           ))}
-      </Tbody>
     </Table>
   );
 };

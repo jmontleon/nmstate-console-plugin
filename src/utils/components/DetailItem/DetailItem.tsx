@@ -86,7 +86,7 @@ const DetailItem: FC<DetailItemProps> = ({
                 variant={ButtonVariant.link}
               >
                 {t('Edit')}
-                <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+                <PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />
               </Button>
             </FlexItem>
           )}

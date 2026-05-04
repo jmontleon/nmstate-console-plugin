@@ -6,6 +6,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   ToolbarFilter,
 } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';
@@ -27,7 +28,7 @@ const TopologyToolbarFilter: FC<TopologyToolbarFilterProps> = ({
   const [isNodeFilterExpanded, setIsNodeFilterExpanded] = useState(false);
 
   const onClearAllFilters = () => setSelectedNodeFilters([]);
-  const onNodeFilterSelect = (event: MouseEvent | ChangeEvent, selection: string) => {
+  const onNodeFilterSelect = (event: MouseEvent | ChangeEvent, selection: SelectOptionProps['value']) => {
     const checked = (event.target as HTMLInputElement).checked;
     setSelectedNodeFilters((prevFilters) => {
       if (checked) {
@@ -39,11 +40,11 @@ const TopologyToolbarFilter: FC<TopologyToolbarFilterProps> = ({
   };
   return (
     <ToolbarFilter
-      chips={selectedNodeFilters}
-      deleteChip={(_, chip) =>
+      labels={selectedNodeFilters}
+      deleteLabel={(_, chip) =>
         setSelectedNodeFilters(selectedNodeFilters.filter((filter) => filter !== chip))
       }
-      deleteChipGroup={onClearAllFilters}
+      deleteLabelGroup={onClearAllFilters}
       categoryName="nodes"
     >
       <Select

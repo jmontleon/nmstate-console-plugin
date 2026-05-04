@@ -11,7 +11,6 @@ import {
   DescriptionList,
   Divider,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import { V1beta1NodeNetworkState } from '@types';
@@ -45,7 +44,7 @@ const StateDetailsPage: FC<StateDetailsPageProps> = ({ nns }) => {
         </span>
       </Title>
       <Divider />
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="secondary">
         <DescriptionList className="pf-c-description-list">
           <DetailItem header={t('Name')} description={nns?.metadata?.name} />
           <DetailItem
