@@ -8,7 +8,7 @@ import {
   useAnnotationsModal,
   useLabelsModal,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList, Divider, PageSection, Title } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup, Divider, PageSection, Title } from '@patternfly/react-core';
 import DetailItem from '@utils/components/DetailItem/DetailItem';
 import OwnerDetailsItem from '@utils/components/DetailItem/OwnerDetailItem';
 import MetadataLabels from '@utils/components/MetadataLabels/MetadataLabels';
@@ -41,27 +41,29 @@ const StateDetailsPage: FC<StateDetailsPageProps> = ({ nns }) => {
       <Divider />
       <PageSection>
         <DescriptionList className="pf-c-description-list">
-          <DetailItem header={t('Name')} description={nns?.metadata?.name} />
-          <DetailItem
-            description={
-              <MetadataLabels labels={nns?.metadata?.labels} model={NodeNetworkStateModel} />
-            }
-            header={t('Labels')}
-            isEdit
-            onEditClick={launchLabelsModal}
-            showEditOnTitle
-          />
-          <DetailItem
-            description={annotationsText}
-            header={t('Annotations')}
-            isEdit
-            onEditClick={launchAnnotationsModal}
-          />
-          <DetailItem
-            description={<Timestamp timestamp={nns?.metadata?.creationTimestamp} />}
-            header={t('Created at')}
-          />
-          <OwnerDetailsItem obj={nns} />
+          <DescriptionListGroup>
+            <DetailItem header={t('Name')} description={nns?.metadata?.name} />
+            <DetailItem
+              description={
+                <MetadataLabels labels={nns?.metadata?.labels} model={NodeNetworkStateModel} />
+              }
+              header={t('Labels')}
+              isEdit
+              onEditClick={launchLabelsModal}
+              showEditOnTitle
+            />
+            <DetailItem
+              description={annotationsText}
+              header={t('Annotations')}
+              isEdit
+              onEditClick={launchAnnotationsModal}
+            />
+            <DetailItem
+              description={<Timestamp timestamp={nns?.metadata?.creationTimestamp} />}
+              header={t('Created at')}
+            />
+            <OwnerDetailsItem obj={nns} />
+          </DescriptionListGroup>
         </DescriptionList>
       </PageSection>
     </>

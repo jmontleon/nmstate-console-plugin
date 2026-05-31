@@ -8,6 +8,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   ValidatedOptions,
 } from '@patternfly/react-core';
 import FormGroupHelperText from '@utils/components/FormGroupHelperText/FormGroupHelperText';
@@ -33,13 +34,14 @@ const NetworkInterfacesSelect: FC<NetworkInterfacesSelectProps> = ({ policy, set
       ? ValidatedOptions.error
       : ValidatedOptions.default;
 
-  const onInterfaceSelect = (event: MouseEvent | ChangeEvent, selection: string) => {
+  const onInterfaceSelect = (event: MouseEvent | ChangeEvent, selection: SelectOptionProps['value']) => {
     const checked = (event.target as HTMLInputElement).checked;
     setPolicy((draftPolicy) => {
       const bondPorts = getBondPortNames(draftPolicy);
+      const selectionValue = selection as string;
       const portsToUpdate = checked
-        ? [...(bondPorts || []), selection]
-        : bondPorts?.filter((value) => value !== selection);
+        ? [...(bondPorts || []), selectionValue]
+        : bondPorts?.filter((value) => value !== selectionValue);
 
       updateBondInterfaces(draftPolicy, portsToUpdate);
     });

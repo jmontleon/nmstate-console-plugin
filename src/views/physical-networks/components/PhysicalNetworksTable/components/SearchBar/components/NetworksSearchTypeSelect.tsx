@@ -6,7 +6,7 @@ import React, {
   useState,
 } from 'react';
 
-import { FormGroup, Select, SelectOption } from '@patternfly/react-core';
+import { FormGroup, Select, SelectList, SelectOption } from '@patternfly/react-core';
 
 import SelectToggle from '@utils/components/Toggles/SelectToggle';
 import { useNMStateTranslation } from '@utils/hooks/useNMStateTranslation';
@@ -51,11 +51,13 @@ const NetworksSearchTypeSelect: FC<NetworksSearchTypeSelectProps> = ({
         onSelect={handleChange}
         selected={selectedSearchType}
       >
-        {Object.entries(getNetworkSearchLabels(t)).map(([key, label]) => (
-          <SelectOption key={key} value={key}>
-            {label}
-          </SelectOption>
-        ))}
+        <SelectList>
+          {Object.entries(getNetworkSearchLabels(t)).map(([key, label]) => (
+            <SelectOption key={key} value={key}>
+              {label}
+            </SelectOption>
+          ))}
+        </SelectList>
       </Select>
     </FormGroup>
   );

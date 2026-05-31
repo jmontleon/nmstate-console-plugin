@@ -6,6 +6,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   ToolbarFilter,
 } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';
@@ -27,7 +28,7 @@ const TopologyToolbarFilter: FC<TopologyToolbarFilterProps> = ({
   const [isNodeFilterExpanded, setIsNodeFilterExpanded] = useState(false);
 
   const onClearAllFilters = () => setSelectedNodeFilters([]);
-  const onNodeFilterSelect = (event: MouseEvent | ChangeEvent, selection: string) => {
+  const onNodeFilterSelect = (event: MouseEvent | ChangeEvent, selection: SelectOptionProps['value']) => {
     const checked = (event.target as HTMLInputElement).checked;
     setSelectedNodeFilters((prevFilters) => {
       if (checked) {
@@ -54,8 +55,8 @@ const TopologyToolbarFilter: FC<TopologyToolbarFilterProps> = ({
             onClick={() => setIsNodeFilterExpanded(!isNodeFilterExpanded)}
             isExpanded={isNodeFilterExpanded}
             className="topology-filter__toggle"
+            icon={<FilterIcon className="topology-filter__icon" />}
           >
-            <FilterIcon className="topology-filter__icon" />
             {t('Filter')}
           </MenuToggle>
         )}

@@ -13,6 +13,7 @@ import {
   Content,
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   FormGroup,
   FormHelperText,
@@ -51,7 +52,8 @@ const PolicyInterface: FC<PolicyInterfaceProps> = ({
   const [isNetworkStateOpen, setIsNetworkStateOpen] = useState(false);
   const [isTypeOpen, setIsTypeOpen] = useState(false);
 
-  const handleStateChange = (_event: React.MouseEvent, newState: NETWORK_STATES) => {
+  const handleStateChange = (_event: React.MouseEvent, value: DropdownItemProps['value']) => {
+    const newState = value as unknown as NETWORK_STATES;
     onInterfaceChange((draftInterface) => (draftInterface.state = newState));
     setIsNetworkStateOpen(false);
   };
@@ -60,7 +62,8 @@ const PolicyInterface: FC<PolicyInterfaceProps> = ({
     onInterfaceChange((draftInterface) => (draftInterface.name = newName));
   };
 
-  const handleTypechange = (_event: React.MouseEvent, newType: string) => {
+  const handleTypechange = (_event: React.MouseEvent, value: DropdownItemProps['value']) => {
+    const newType = value as string;
     onInterfaceChange((draftInterface, draftPolicy) => {
       draftInterface.type = newType as InterfaceType;
       !doesOVSBridgeExist(draftPolicy) && delete draftPolicy.spec.desiredState.ovn;

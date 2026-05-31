@@ -198,6 +198,7 @@ const Topology: FC = () => {
         <TopologyDrawer states={states}>
           <VisualizationSurface state={queryParams} />
           <Popover
+            appendTo="inline"
             aria-label={t('Node network configuration graph legend')}
             bodyContent={<TopologyLegend />}
             hasAutoWidth

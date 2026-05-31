@@ -7,6 +7,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 
 import { useNMStateTranslation } from '@utils/hooks/useNMStateTranslation';
@@ -35,7 +36,7 @@ const MultiSelect: FC<MultiSelectProps> = ({
     setIsOpen(!isOpen);
   };
 
-  const onSelect = (_event: ReactMouseEvent<Element, MouseEvent> | undefined, value: string) => {
+  const onSelect = (_event: ReactMouseEvent<Element, MouseEvent> | undefined, value: SelectOptionProps['value']) => {
     if (selectedItems.includes(value)) {
       setSelectedItems(selectedItems.filter((id) => id !== value));
     } else {

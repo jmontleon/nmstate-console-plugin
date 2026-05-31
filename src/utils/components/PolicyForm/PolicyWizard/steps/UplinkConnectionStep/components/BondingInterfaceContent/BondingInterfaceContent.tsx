@@ -43,58 +43,64 @@ const BondingInterfaceContent: FC<BondingInterfaceContentProps> = ({
 
   return (
     <Stack className="bonding-interface-content" hasGutter>
-      <StackItem>
-        <FormGroup label={t('Bonding name')} isRequired fieldId="bonding-name-group">
-          <TextInput
+      <StackItem
+        component={
+          <FormGroup label={t('Bonding name')} isRequired fieldId="bonding-name-group">
+            <TextInput
+              isRequired
+              type="text"
+              id="bonding-name"
+              name="bonding-name"
+              validated={nameValidation}
+              value={getBondName(policy)}
+              onChange={(_, newName) => handleNameChange(newName)}
+            />
+            <FormGroupHelperText showOnError validated={nameValidation}>
+              {nameValidationMessage}
+            </FormGroupHelperText>
+          </FormGroup>
+        }
+      />
+      <StackItem
+        component={
+          <FormGroup
+            label={
+              <TextWithHelpIcon
+                helpBodyContent={t(
+                  'These network interfaces will be bonded together. The list contains unused network interfaces available on all of the selected nodes.',
+                )}
+                helpHeaderContent={t('Network interfaces')}
+                text={t('Network interfaces')}
+              />
+            }
             isRequired
-            type="text"
-            id="bonding-name"
-            name="bonding-name"
-            validated={nameValidation}
-            value={getBondName(policy)}
-            onChange={(_, newName) => handleNameChange(newName)}
-          />
-          <FormGroupHelperText showOnError validated={nameValidation}>
-            {nameValidationMessage}
-          </FormGroupHelperText>
-        </FormGroup>
-      </StackItem>
-      <StackItem>
-        <FormGroup
-          label={
-            <TextWithHelpIcon
-              helpBodyContent={t(
-                'These network interfaces will be bonded together. The list contains unused network interfaces available on all of the selected nodes.',
-              )}
-              helpHeaderContent={t('Network interfaces')}
-              text={t('Network interfaces')}
-            />
-          }
-          isRequired
-          fieldId="bonding-port"
-        >
-          <NetworkInterfacesSelect policy={policy} setPolicy={setPolicy} />
-        </FormGroup>
-      </StackItem>
-      <StackItem>
-        <FormGroup
-          label={
-            <TextWithHelpIcon
-              helpBodyContent={
-                <div>
-                  {t('Defines how multiple interfaces work for loading balancing or failover.')}
-                </div>
-              }
-              helpHeaderContent={t('Aggregation mode')}
-              text={t('Aggregation mode')}
-            />
-          }
-          isRequired
-          fieldId="aggregation-mode-group"
-        >
-          <AggregationModeSelect policy={policy} setPolicy={setPolicy} />
-        </FormGroup>
-      </StackItem>
+            fieldId="bonding-port"
+          >
+            <NetworkInterfacesSelect policy={policy} setPolicy={setPolicy} />
+          </FormGroup>
+        }
+      />
+      <StackItem
+        component={
+          <FormGroup
+            label={
+              <TextWithHelpIcon
+                helpBodyContent={
+                  <div>
+                    {t('Defines how multiple interfaces work for loading balancing or failover.')}
+                  </div>
+                }
+                helpHeaderContent={t('Aggregation mode')}
+                text={t('Aggregation mode')}
+              />
+            }
+            isRequired
+            fieldId="aggregation-mode-group"
+          >
+            <AggregationModeSelect policy={policy} setPolicy={setPolicy} />
+          </FormGroup>
+        }
+      />
     </Stack>
   );
 };

@@ -8,7 +8,7 @@ import { getResourceUrl } from '@utils/helpers';
 import { useNMStateTranslation } from '@utils/hooks/useNMStateTranslation';
 
 import NodeNetworkConfigurationPolicyModel from '../../../../../console-models/NodeNetworkConfigurationPolicyModel';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import { ConfigurationDetails } from '../../../utils/types';
 
@@ -28,32 +28,44 @@ const DetailsTab: FC<DetailsTabProps> = ({ selectedConfiguration }) => {
 
   return (
     <DescriptionList className="pf-v6-u-my-xl">
-      <DetailItem
-        description={selectedConfiguration?.physicalNetworkName}
-        header={t('Network name')}
-      />
-      <DetailItem
-        description={
-          nncpURL ? <Link to={nncpURL}>{getName(selectedConfiguration?.nncp)}</Link> : NO_DATA_DASH
-        }
-        header={t('Configuration name')}
-      />
-      <DetailItem
-        description={selectedConfiguration?.description ?? NO_DATA_DASH}
-        header={t('Description')}
-      />
-      <DetailItem
-        description={selectedConfiguration?.uplink ?? NO_DATA_DASH}
-        header={t('Uplink connection')}
-      />
-      <DetailItem
-        description={selectedConfiguration?.aggregationMode ?? NO_DATA_DASH}
-        header={t('Aggregation mode')}
-      />
-      <DetailItem
-        description={selectedConfiguration?.mtu ?? NO_DATA_DASH}
-        header={t('MTU')}
-      />
+      <DescriptionListGroup>
+        <DetailItem
+          description={selectedConfiguration?.physicalNetworkName}
+          header={t('Network name')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DetailItem
+          description={
+            nncpURL ? <Link to={nncpURL}>{getName(selectedConfiguration?.nncp)}</Link> : NO_DATA_DASH
+          }
+          header={t('Configuration name')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DetailItem
+          description={selectedConfiguration?.description ?? NO_DATA_DASH}
+          header={t('Description')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DetailItem
+          description={selectedConfiguration?.uplink ?? NO_DATA_DASH}
+          header={t('Uplink connection')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DetailItem
+          description={selectedConfiguration?.aggregationMode ?? NO_DATA_DASH}
+          header={t('Aggregation mode')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DetailItem
+          description={selectedConfiguration?.mtu ?? NO_DATA_DASH}
+          header={t('MTU')}
+        />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

@@ -9,9 +9,7 @@ const IPAddressAlert: FC = () => {
 
   return (
     <Split className="pf-v6-u-mt-sm pf-v6-u-font-size-sm">
-      <SplitItem className="pf-v6-u-pr-sm">
-        <WarningTriangleIcon color="var(--pf-t--global--icon--color--status--warning--default)" />
-      </SplitItem>
+      <SplitItem className="pf-v6-u-pr-sm" component={<WarningTriangleIcon color="var(--pf-t--global--icon--color--status--warning--default)" />} />
       <SplitItem>
         <div className="pf-v6-u-font-weight-bold">
           {t(

@@ -15,7 +15,7 @@ import {
   useK8sWatchResource,
   useListPageFilter,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { Button, Flex, Icon, Pagination } from '@patternfly/react-core';
+import { Button, Flex, Pagination } from '@patternfly/react-core';
 import { TopologyIcon } from '@patternfly/react-icons';
 import { Table, TableGridBreakpoint, Th, Thead, Tr } from '@patternfly/react-table';
 import { isEmpty } from '@utils/helpers';
@@ -80,11 +80,7 @@ const StatesList: FC = () => {
       <ListPageHeader title={t(NodeNetworkStateModel.label)}>
         {!isEmpty(states) && (
           <Button
-            icon={
-              <Icon>
-                <TopologyIcon />
-              </Icon>
-            }
+            icon={<TopologyIcon />}
             isInline
             variant="plain"
             onClick={() => navigate('/node-network-configuration')}

@@ -29,22 +29,26 @@ const SearchBar: FC<SearchBarProps> = ({ physicalNetworks, setFilteredNetworks }
 
   return (
     <Split className="search-bar" hasGutter>
-      <SplitItem>
-        <NetworksSearchTypeSelect
-          selectedSearchType={searchType}
-          setSelectedSearchType={setSearchType}
-        />
-      </SplitItem>
-      <SplitItem>
-        <SearchInput
-          aria-label={t('Filter physical networks search input')}
-          className="pf-v6-u-mb-xl search-bar__search-input"
-          onChange={(_, value) => setSearchInput(value)}
-          placeholder={t('Search by name')}
-          type="search"
-          value={searchInput}
-        />
-      </SplitItem>
+      <SplitItem
+        component={
+          <NetworksSearchTypeSelect
+            selectedSearchType={searchType}
+            setSelectedSearchType={setSearchType}
+          />
+        }
+      />
+      <SplitItem
+        component={
+          <SearchInput
+            aria-label={t('Filter physical networks search input')}
+            className="pf-v6-u-mb-xl search-bar__search-input"
+            onChange={(_, value) => setSearchInput(value)}
+            placeholder={t('Search by name')}
+            type="search"
+            value={searchInput}
+          />
+        }
+      />
     </Split>
   );
 };

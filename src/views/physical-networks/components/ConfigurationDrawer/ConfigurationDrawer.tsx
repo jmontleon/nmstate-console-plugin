@@ -2,7 +2,7 @@ import React, { FC, useCallback, useState } from 'react';
 
 import { useNMStateTranslation } from '@utils/hooks/useNMStateTranslation';
 import { CatalogItemHeader } from '@patternfly/react-catalog-view-extension';
-import { Modal, ModalBody, ModalHeader, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Modal, ModalBody, ModalHeader, Tab, TabProps, Tabs, TabTitleText } from '@patternfly/react-core';
 
 import { ConfigurationDetails } from '../../utils/types';
 
@@ -26,8 +26,8 @@ const ConfigurationDrawer: FC<ConfigurationDrawerProps> = ({
     ConfigurationDrawerTabKey.Details,
   );
 
-  const handleTabKey = useCallback((_: unknown, tabKey: ConfigurationDrawerTabKey): void => {
-    setActiveTabKey(tabKey);
+  const handleTabKey = useCallback((_: unknown, tabKey: TabProps['eventKey']): void => {
+    setActiveTabKey(tabKey as ConfigurationDrawerTabKey);
   }, []);
 
   return (

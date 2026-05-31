@@ -30,29 +30,20 @@ const NeighborInformations: FC<{ neighbor: NodeNetworkConfigurationInterfaceLLDP
   return (
     <Stack>
       {chassisId && (
-        <StackItem>
-          <strong>{chassisIdDescription}</strong>: {chassisId}
-        </StackItem>
+        <StackItem component={<><strong>{chassisIdDescription}</strong>: {chassisId}</>} />
       )}
 
       {portId && (
-        <StackItem>
-          <strong>{t('Port')}</strong>: {portId}
-        </StackItem>
+        <StackItem component={<><strong>{t('Port')}</strong>: {portId}</>} />
       )}
       {systemName && (
-        <StackItem>
-          <strong>{t('System Name')}</strong>: {systemName}
-        </StackItem>
+        <StackItem component={<><strong>{t('System Name')}</strong>: {systemName}</>} />
       )}
       {systemDescription && (
-        <StackItem>
-          <strong>{t('System Description')}</strong>: {systemDescription}
-        </StackItem>
+        <StackItem component={<><strong>{t('System Description')}</strong>: {systemDescription}</>} />
       )}
       {iee8021Vlans && (
-        <StackItem>
-          <strong>{t('VLANS')}</strong>:{' '}
+        <StackItem component={<><strong>{t('VLANS')}</strong>:{' '}
           {iee8021Vlans?.map((vlan, index) => (
             <>
               <Tooltip content={vlan.name} key={vlan.vid}>
@@ -60,8 +51,7 @@ const NeighborInformations: FC<{ neighbor: NodeNetworkConfigurationInterfaceLLDP
               </Tooltip>
               {index !== iee8021Vlans.length - 1 ? ', ' : ''}
             </>
-          ))}
-        </StackItem>
+          ))}</>} />
       )}
     </Stack>
   );

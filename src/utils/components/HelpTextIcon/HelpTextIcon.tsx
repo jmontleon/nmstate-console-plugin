@@ -9,7 +9,7 @@ type HelpTextIconProps = {
 };
 
 const HelpTextIcon: FC<HelpTextIconProps> = ({ bodyContent, headerContent }) => (
-  <Popover bodyContent={bodyContent} headerContent={headerContent}>
+  <Popover appendTo="inline" bodyContent={bodyContent} headerContent={headerContent}>
     <HelpIcon />
   </Popover>
 );

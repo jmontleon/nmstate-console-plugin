@@ -13,6 +13,7 @@ import {
   DescriptionListDescription,
   DescriptionListGroup,
   DescriptionListTerm,
+  Page,
   PageSection,
   Skeleton,
   Title,
@@ -44,7 +45,7 @@ const PolicyDetailsPage: FC<PolicyDetailsPageProps> = ({ obj: policy, iface }) =
   const description = policy?.metadata?.annotations?.['description'];
 
   return (
-    <div>
+    <Page>
       <PageSection>
         <Title headingLevel="h2" className="co-section-heading">
           {t('Policy details')}
@@ -146,7 +147,7 @@ const PolicyDetailsPage: FC<PolicyDetailsPageProps> = ({ obj: policy, iface }) =
           </>
         </DescriptionList>
       </PageSection>
-    </div>
+    </Page>
   );
 };
 

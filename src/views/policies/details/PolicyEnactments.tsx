@@ -40,29 +40,25 @@ const PolicyEnactments: FC<PolicyEnactmentsProps> = ({ policy }) => {
   return (
     <Stack>
       {!isEmpty(availableEnactments) && (
-        <StackItem>
-          {IconsByStatus[EnactmentStatuses.Available]}{' '}
+        <StackItem component={IconsByStatus[EnactmentStatuses.Available]}>
           {t('{{count}} available enactments', { count: availableEnactments.length })}
         </StackItem>
       )}
 
       {!isEmpty(pendingEnactments) && (
-        <StackItem>
-          {IconsByStatus[EnactmentStatuses.Pending]}{' '}
+        <StackItem component={IconsByStatus[EnactmentStatuses.Pending]}>
           {t('{{count}} pending enactments', { count: pendingEnactments.length })}
         </StackItem>
       )}
 
       {!isEmpty(progressingEnactments) && (
-        <StackItem>
-          {IconsByStatus[EnactmentStatuses.Progressing]}{' '}
+        <StackItem component={IconsByStatus[EnactmentStatuses.Progressing]}>
           {t('{{count}} progressing enactments', { count: progressingEnactments.length })}
         </StackItem>
       )}
 
       {!isEmpty(failingEnactments) && (
-        <StackItem>
-          {IconsByStatus[EnactmentStatuses.Failing]}{' '}
+        <StackItem component={IconsByStatus[EnactmentStatuses.Failing]}>
           {t('{{count}} failing enactments', { count: failingEnactments.length })}
         </StackItem>
       )}

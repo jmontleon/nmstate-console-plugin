@@ -7,9 +7,8 @@ import {
   ModalBody,
   ModalFooter,
   ModalHeader,
-  PageSection,
   Tab,
-  Tabs as TabsComponent,
+  Tabs,
   TabTitleText,
 } from '@patternfly/react-core';
 import { useNMStateTranslation } from '@utils/hooks/useNMStateTranslation';
@@ -29,7 +28,7 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface, onClose 
 
   const location = useLocation();
 
-  const Tabs: InterfaceDrawerTabProps[] = [
+  const tabItems: InterfaceDrawerTabProps[] = [
     {
       title: t('Details'),
       id: 'drawer-details',
@@ -42,10 +41,10 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface, onClose 
     },
   ];
 
-  const selectedTabId = (location.hash.replace('#', '') as InterfaceDrawerTabId) || Tabs?.[0]?.id;
+  const selectedTabId = (location.hash.replace('#', '') as InterfaceDrawerTabId) || tabItems?.[0]?.id;
 
   const SelectedTabComponent =
-    Tabs.find((tab) => tab.id === selectedTabId)?.component ?? Tabs?.[0]?.component;
+    tabItems.find((tab) => tab.id === selectedTabId)?.component ?? tabItems?.[0]?.component;
 
   return (
     <Modal
@@ -57,8 +56,8 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface, onClose 
       <ModalHeader title={selectedInterface?.name} />
       <ModalBody>
         <div>
-          <TabsComponent activeKey={selectedTabId}>
-            {Tabs.map((tab) => (
+          <Tabs activeKey={selectedTabId}>
+            {tabItems.map((tab) => (
               <Tab
                 key={tab.id}
                 title={<TabTitleText>{tab.title}</TabTitleText>}
@@ -67,11 +66,11 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface, onClose 
                 href={`${location.pathname}${location.search}#${tab.id}`}
               />
             ))}
-          </TabsComponent>
+          </Tabs>
         </div>
-        <PageSection className="pf-v6-u-mt-md">
+        <div className="pf-v6-u-mt-md">
           <SelectedTabComponent selectedInterface={selectedInterface} />
-        </PageSection>
+        </div>
       </ModalBody>
       {selectedTabId === 'drawer-yaml' && (
         <ModalFooter>

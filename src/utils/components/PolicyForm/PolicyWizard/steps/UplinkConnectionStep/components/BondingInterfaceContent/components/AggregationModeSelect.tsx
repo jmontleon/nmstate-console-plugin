@@ -8,6 +8,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 import ExternalLink from '@utils/components/ExternalLink/ExternalLink';
 import { aggregationModes } from '@utils/components/PolicyForm/PolicyWizard/steps/UplinkConnectionStep/components/BondingInterfaceContent/utils/utils';
@@ -27,9 +28,9 @@ const AggregationModeSelect: FC<AggregationModeSelectProps> = ({ policy, setPoli
 
   const selectedAggregationMode = getAggregationMode(policy);
 
-  const handleAggregationModeChange = (_, selectedMode: string) => {
+  const handleAggregationModeChange = (_: React.MouseEvent<Element, MouseEvent> | undefined, selectedMode: SelectOptionProps['value']) => {
     setPolicy((draftPolicy) => {
-      updateBondType(draftPolicy, selectedMode);
+      updateBondType(draftPolicy, selectedMode as string);
     });
     setIsOpen(false);
   };

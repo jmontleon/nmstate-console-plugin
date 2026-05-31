@@ -23,7 +23,7 @@ const StateRow: FC<
     V1beta1NodeNetworkState,
     { rowIndex: number; selectedFilters: SelectedFilters; expandAll: boolean }
   >
-> = ({ obj, activeColumnIDs, rowData: { rowIndex, selectedFilters, expandAll } }) => {
+> = ({ obj, activeColumnIDs, index, rowData: { rowIndex, selectedFilters, expandAll } }) => {
   const [expand, setExpand] = useState(false);
   const { t } = useNMStateTranslation();
   const interfaces = obj?.status?.currentState?.interfaces as NodeNetworkConfigurationInterface[];

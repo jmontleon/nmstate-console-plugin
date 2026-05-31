@@ -35,21 +35,25 @@ const EnactmentStateTab: FC<EnactmentStateTabProps> = ({ selectedConfiguration }
   return (
     <div className="pf-v6-u-my-xl">
       <Split hasGutter>
-        <SplitItem>
-          <EnactmentStateFilter
-            selectedFilterType={enactmentStateFilters}
-            setSelectedFilterType={setEnactmentStateFilters}
-          />
-        </SplitItem>
-        <SplitItem>
-          <SearchInput
-            aria-label="Filter nodes"
-            className="pf-v6-u-mb-xl"
-            onChange={(_, value) => setSearchInput(value)}
-            type="search"
-            value={searchInput}
-          />
-        </SplitItem>
+        <SplitItem
+          component={
+            <EnactmentStateFilter
+              selectedFilterType={enactmentStateFilters}
+              setSelectedFilterType={setEnactmentStateFilters}
+            />
+          }
+        />
+        <SplitItem
+          component={
+            <SearchInput
+              aria-label="Filter nodes"
+              className="pf-v6-u-mb-xl"
+              onChange={(_, value) => setSearchInput(value)}
+              type="search"
+              value={searchInput}
+            />
+          }
+        />
       </Split>
       <EnactmentStateTable nodeEnactmentStateDetails={filteredEnactmentStates} />
     </div>

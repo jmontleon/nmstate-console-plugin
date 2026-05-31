@@ -82,25 +82,30 @@ const UplinkConnectionStep: FC<UplinkConnectionStepProps> = ({ setPolicy, policy
         </Content>
       </FormGroup>
       <Stack hasGutter>
-        <StackItem>
-          <Radio
-            description={t('Use the default node network to access the outside physical network.')}
-            id="uplink-connection-radio-brex"
-            isChecked={connectionOption === ConnectionOption.BREX}
-            label={<>{t('Default node network')}</>}
-            name="uplink-connection-radio-group"
-            onChange={() => handleConnectionOptionChange(ConnectionOption.BREX)}
-          />
-        </StackItem>
-        <StackItem>
-          <Radio
-            description={t('Select the network interface to access the outside physical network.')}
-            id="uplink-connection-radio-single"
-            isChecked={connectionOption === ConnectionOption.SINGLE_DEVICE}
-            label={t('A single interface')}
-            name="uplink-connection-radio-group"
-            onChange={() => handleConnectionOptionChange(ConnectionOption.SINGLE_DEVICE)}
-          />
+        <StackItem
+          component={
+            <Radio
+              description={t('Use the default node network to access the outside physical network.')}
+              id="uplink-connection-radio-brex"
+              isChecked={connectionOption === ConnectionOption.BREX}
+              label={<>{t('Default node network')}</>}
+              name="uplink-connection-radio-group"
+              onChange={() => handleConnectionOptionChange(ConnectionOption.BREX)}
+            />
+          }
+        />
+        <StackItem
+          component={
+            <Radio
+              description={t('Select the network interface to access the outside physical network.')}
+              id="uplink-connection-radio-single"
+              isChecked={connectionOption === ConnectionOption.SINGLE_DEVICE}
+              label={t('A single interface')}
+              name="uplink-connection-radio-group"
+              onChange={() => handleConnectionOptionChange(ConnectionOption.SINGLE_DEVICE)}
+            />
+          }
+        >
           <SingleInterfaceContent
             nodeInterfacesData={nodeInterfacesData}
             policy={policy}
@@ -108,17 +113,20 @@ const UplinkConnectionStep: FC<UplinkConnectionStepProps> = ({ setPolicy, policy
             showContent={connectionOption === ConnectionOption.SINGLE_DEVICE}
           />
         </StackItem>
-        <StackItem>
-          <Radio
-            description={t(
-              'Configure bond network interfaces to access the outside physical network, to achieve better resilience and higher total throughput.',
-            )}
-            id="uplink-connection-radio-bonding"
-            isChecked={connectionOption === ConnectionOption.BONDING_INTERFACE}
-            label={t('Bonding interface')}
-            name="uplink-connection-radio-group"
-            onChange={() => handleConnectionOptionChange(ConnectionOption.BONDING_INTERFACE)}
-          />
+        <StackItem
+          component={
+            <Radio
+              description={t(
+                'Configure bond network interfaces to access the outside physical network, to achieve better resilience and higher total throughput.',
+              )}
+              id="uplink-connection-radio-bonding"
+              isChecked={connectionOption === ConnectionOption.BONDING_INTERFACE}
+              label={t('Bonding interface')}
+              name="uplink-connection-radio-group"
+              onChange={() => handleConnectionOptionChange(ConnectionOption.BONDING_INTERFACE)}
+            />
+          }
+        >
           <BondingInterfaceContent
             policy={policy}
             setPolicy={setPolicy}

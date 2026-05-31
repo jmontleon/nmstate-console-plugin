@@ -66,12 +66,14 @@ const InterfacesPopoverBody: FC<InterfacesPopoverBodyProps> = ({
                   variant={ButtonVariant.link}
                   onClick={() => onInterfaceNameClick(iface)}
                   className="interface-button-name"
+                  icon={
+                    <Icon
+                      color="var(--pf-t--global--icon--color--regular)"
+                      className="pf-v6-u-mr-sm"
+                    />
+                  }
                 >
-                  {iface.name}{' '}
-                  <Icon
-                    color="var(--pf-t--global--icon--color--regular)"
-                    className="pf-v6-u-mr-sm"
-                  />
+                  {iface.name}
                 </Button>
               </SecondColumn>
             </Row>

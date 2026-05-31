@@ -14,7 +14,7 @@ type TopologyLegendItemProps = {
 const TopologyLegendItem: FC<TopologyLegendItemProps> = ({ icon, description }): ReactElement => {
   return (
     <DescriptionListGroup className="pf-v6-u-align-items-center">
-      <DescriptionListTerm>{icon}</DescriptionListTerm>
+      <DescriptionListTerm icon={icon} />
       <DescriptionListDescription>{description}</DescriptionListDescription>
     </DescriptionListGroup>
   );

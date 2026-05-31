@@ -3,9 +3,10 @@ import { useLocation } from 'react-router-dom-v5-compat';
 
 import { NodeNetworkConfigurationInterface } from '@kubevirt-ui/kubevirt-api/nmstate';
 import {
+  Page,
   PageSection,
   Tab,
-  Tabs as TabsComponent,
+  Tabs,
   TabTitleText,
   Title,
 } from '@patternfly/react-core';
@@ -44,12 +45,12 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface }) => {
     tabs.find((tab) => tab.id === selectedTabId)?.component ?? tabs?.[0]?.component;
 
   return (
-    <div>
+    <Page>
       <PageSection>
         <Title headingLevel="h1">{selectedInterface?.name}</Title>
       </PageSection>
       <div className="pf-v6-u-ml-md">
-        <TabsComponent activeKey={selectedTabId}>
+        <Tabs activeKey={selectedTabId}>
           {tabs.map((tab) => (
             <Tab
               key={tab.id}
@@ -59,7 +60,7 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface }) => {
               href={`${location.pathname}${location.search}#${tab.id}`}
             />
           ))}
-        </TabsComponent>
+        </Tabs>
       </div>
       <PageSection>
         <SelectedTabComponent selectedInterface={selectedInterface} />
@@ -68,7 +69,7 @@ const InterfaceDrawer: FC<InterfaceDrawerProps> = ({ selectedInterface }) => {
       {selectedTabId === 'drawer-yaml' && (
         <InterfaceDrawerYAMLFooter selectedInterface={selectedInterface} />
       )}
-    </div>
+    </Page>
   );
 };
 

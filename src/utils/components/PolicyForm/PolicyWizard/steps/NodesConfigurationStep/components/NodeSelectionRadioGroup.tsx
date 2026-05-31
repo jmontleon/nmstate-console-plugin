@@ -44,45 +44,53 @@ const NodeSelectionRadioGroup: FC<NodeSelectionRadioGroupProps> = ({ policy, set
         />
       )}
       <Split hasGutter>
-        <SplitItem>
-          <Radio
-            id="node-selection-radio-all"
-            isChecked={nodeSelectionOption === NodeSelectionOptions.AllNodes}
-            label={t('Apply to all the worker nodes on the cluster')}
-            name="node-selection-radio-group"
-            onChange={() => {
-              setPolicy((draftPolicy) => {
-                draftPolicy.spec.nodeSelector = { [WORKER_NODE_LABEL]: '' };
-              });
-            }}
-          />
-        </SplitItem>
-        <SplitItem>
-          <ExternalLink href="/k8s/cluster/core~v1~Node" label={t('Explore Node list')} />
-        </SplitItem>
+        <SplitItem
+          component={
+            <Radio
+              id="node-selection-radio-all"
+              isChecked={nodeSelectionOption === NodeSelectionOptions.AllNodes}
+              label={t('Apply to all the worker nodes on the cluster')}
+              name="node-selection-radio-group"
+              onChange={() => {
+                setPolicy((draftPolicy) => {
+                  draftPolicy.spec.nodeSelector = { [WORKER_NODE_LABEL]: '' };
+                });
+              }}
+            />
+          }
+        />
+        <SplitItem
+          component={
+            <ExternalLink href="/k8s/cluster/core~v1~Node" label={t('Explore Node list')} />
+          }
+        />
       </Split>
       <Split hasGutter>
-        <SplitItem>
-          <Radio
-            id="node-selection-radio-select"
-            isChecked={nodeSelectionOption === NodeSelectionOptions.SelectNodes}
-            label={t('Apply to specific subsets of nodes using the node selector')}
-            name="node-selection-radio-group"
-            onChange={() => {
-              setNodeSelectorOpen(true);
-            }}
-          />
-        </SplitItem>
-        <SplitItem>
-          <EditButton
-            iconPosition="end"
-            isEditable
-            onEditClick={() => setNodeSelectorOpen(true)}
-            testId="node-selector-link"
-          >
-            {t('View matching Nodes')}
-          </EditButton>
-        </SplitItem>
+        <SplitItem
+          component={
+            <Radio
+              id="node-selection-radio-select"
+              isChecked={nodeSelectionOption === NodeSelectionOptions.SelectNodes}
+              label={t('Apply to specific subsets of nodes using the node selector')}
+              name="node-selection-radio-group"
+              onChange={() => {
+                setNodeSelectorOpen(true);
+              }}
+            />
+          }
+        />
+        <SplitItem
+          component={
+            <EditButton
+              iconPosition="end"
+              isEditable
+              onEditClick={() => setNodeSelectorOpen(true)}
+              testId="node-selector-link"
+            >
+              {t('View matching Nodes')}
+            </EditButton>
+          }
+        />
       </Split>
     </>
   );

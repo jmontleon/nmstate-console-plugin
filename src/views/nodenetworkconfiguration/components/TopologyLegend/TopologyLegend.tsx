@@ -15,12 +15,12 @@ const TopologyLegend: FC = () => {
 
   return (
     <>
-      <Title headingLevel="h3" className="pf-v5-u-screen-reader" data-testid="legend-title">
+      <Title headingLevel="h3" className="pf-v6-u-screen-reader" data-testid="legend-title">
         {t('Legend')}
       </Title>
       <Flex direction={{ default: 'column' }}>
         <FlexItem>
-          <Title headingLevel="h4" className="pf-v5-u-pb-sm" data-testid="node-network-types-title">
+          <Title headingLevel="h4" className="pf-v6-u-pb-sm" data-testid="node-network-types-title">
             {t('Network types')}
           </Title>
           <DescriptionList

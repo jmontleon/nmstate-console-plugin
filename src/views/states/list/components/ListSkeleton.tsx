@@ -11,18 +11,10 @@ const LinkSkeleton: FC = () => (
         <Skeleton width="30%" fontSize="2xl" />
       </Flex>
 
-      <StackItem>
-        <Skeleton fontSize="lg" />
-      </StackItem>
-      <StackItem>
-        <Skeleton fontSize="lg" />
-      </StackItem>
-      <StackItem>
-        <Skeleton fontSize="lg" />
-      </StackItem>
-      <StackItem>
-        <Skeleton fontSize="lg" />
-      </StackItem>
+      <StackItem component={<Skeleton fontSize="lg" />} />
+      <StackItem component={<Skeleton fontSize="lg" />} />
+      <StackItem component={<Skeleton fontSize="lg" />} />
+      <StackItem component={<Skeleton fontSize="lg" />} />
     </Stack>
   </div>
 );
