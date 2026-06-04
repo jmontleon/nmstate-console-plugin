@@ -58,7 +58,7 @@ const DeleteInterfaceModal: FC<DeleteInterfaceModalProps> = ({
             <Trans t={t} ns="plugin__nmstate-console-plugin">
               Are you sure you want to remove{' '}
               {{ interfaceType: capitalizeFirstLetter(policyInterface?.type) }} interface{' '}
-              <strong>{{ name: policyInterface.name }}</strong>?
+              <strong>{{ name: policyInterface.name } as unknown as React.ReactNode}</strong>?
             </Trans>
           </p>
         </form>

@@ -150,6 +150,7 @@ const StatesList: FC = () => {
                 <StateRow
                   key={nnstate?.metadata?.name}
                   obj={nnstate}
+                  index={index}
                   activeColumnIDs={new Set(activeColumns.map(({ id }) => id))}
                   rowData={{ rowIndex: index, selectedFilters, expandAll }}
                 />

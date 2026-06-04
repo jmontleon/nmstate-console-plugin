@@ -19,7 +19,7 @@ const EditButtonWithTooltip: FC<EditButtonWithTooltipProps> = ({
 }) => {
   if (!isEditable && tooltipContent) {
     return (
-      <Tooltip content={tooltipContent} appendTo="inline">
+      <Tooltip content={tooltipContent}>
         <EditButton {...rest} isEditable={isEditable}>
           {children}
         </EditButton>

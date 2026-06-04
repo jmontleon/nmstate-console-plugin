@@ -36,7 +36,7 @@ const OwnerDetailsItem: FC<OwnerDetailsItemProps> = ({ obj }) => {
                 controller field set to true. There cannot be more than one managing controller.
               </div>
               <Breadcrumb className="margin-top">
-                <BreadcrumbItem>{{ kind: obj?.kind }}</BreadcrumbItem>
+                <BreadcrumbItem>{{ kind: obj?.kind } as unknown as React.ReactNode}</BreadcrumbItem>
                 <BreadcrumbItem>metadata</BreadcrumbItem>
                 <BreadcrumbItem>ownerReferences</BreadcrumbItem>
               </Breadcrumb>

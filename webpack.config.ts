@@ -96,6 +96,7 @@ const config: WebpackConfiguration & {
     new ConsoleRemotePlugin({
       pluginMetadata,
       extensions,
+      validateSharedModules: false,
     }),
     new CopyPlugin({
       patterns: [{ from: '../locales', to: '../dist/locales' }],
