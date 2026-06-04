@@ -33,9 +33,8 @@ const TopologyButton: FC<TopologyToolbarProps> = (props) => {
               isInline
               variant="plain"
               onClick={() => navigate(`/k8s/cluster/${NodeNetworkStateModelRef}`)}
-            >
-              <ListIcon />
-            </Button>
+              icon={<ListIcon />}
+            />
           </ToolbarItem>
         </ToolbarGroup>
       </ToolbarContent>

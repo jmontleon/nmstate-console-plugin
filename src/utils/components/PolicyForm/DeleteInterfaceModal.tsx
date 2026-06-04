@@ -8,6 +8,9 @@ import {
   Button,
   ButtonVariant,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   Stack,
   StackItem,
 } from '@patternfly/react-core';
@@ -42,9 +45,25 @@ const DeleteInterfaceModal: FC<DeleteInterfaceModalProps> = ({
       onClose={closeModal}
       variant="medium"
       position="top"
-      title={t('Delete NodeNetworkConfigurationPolicyInterface?')}
-      titleIconVariant="warning"
-      footer={
+      isOpen={isOpen}
+      id="delete-modal"
+    >
+      <ModalHeader
+        title={t('Delete NodeNetworkConfigurationPolicyInterface?')}
+        titleIconVariant="warning"
+      />
+      <ModalBody>
+        <form id="delete-interface-form">
+          <p className="pf-u-mb-md pf-u-mt-sm">
+            <Trans t={t} ns="plugin__nmstate-console-plugin">
+              Are you sure you want to remove{' '}
+              {{ interfaceType: capitalizeFirstLetter(policyInterface?.type) }} interface{' '}
+              <strong>{{ name: policyInterface.name }}</strong>?
+            </Trans>
+          </p>
+        </form>
+      </ModalBody>
+      <ModalFooter>
         <Stack className="pf-u-flex-fill" hasGutter>
           <StackItem>
             <ActionList>
@@ -65,19 +84,7 @@ const DeleteInterfaceModal: FC<DeleteInterfaceModalProps> = ({
             </ActionList>
           </StackItem>
         </Stack>
-      }
-      isOpen={isOpen}
-      id="delete-modal"
-    >
-      <form id="delete-interface-form">
-        <p className="pf-u-mb-md pf-u-mt-sm">
-          <Trans t={t} ns="plugin__nmstate-console-plugin">
-            Are you sure you want to remove{' '}
-            {{ interfaceType: capitalizeFirstLetter(policyInterface?.type) }} interface{' '}
-            <strong>{{ name: policyInterface.name }}</strong>?
-          </Trans>
-        </p>
-      </form>
+      </ModalFooter>
     </Modal>
   );
 };

@@ -9,9 +9,9 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import {
   DescriptionList,
+  DescriptionListGroup,
   Divider,
   PageSection,
-  PageSectionVariants,
   Title,
 } from '@patternfly/react-core';
 import { V1beta1NodeNetworkState } from '@types';
@@ -45,29 +45,31 @@ const StateDetailsPage: FC<StateDetailsPageProps> = ({ nns }) => {
         </span>
       </Title>
       <Divider />
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="default">
         <DescriptionList className="pf-c-description-list">
-          <DetailItem header={t('Name')} description={nns?.metadata?.name} />
-          <DetailItem
-            description={
-              <MetadataLabels labels={nns?.metadata?.labels} model={NodeNetworkStateModel} />
-            }
-            header={t('Labels')}
-            isEdit
-            onEditClick={launchLabelsModal}
-            showEditOnTitle
-          />
-          <DetailItem
-            description={annotationsText}
-            header={t('Annotations')}
-            isEdit
-            onEditClick={launchAnnotationsModal}
-          />
-          <DetailItem
-            description={<Timestamp timestamp={nns?.metadata?.creationTimestamp} />}
-            header={t('Created at')}
-          />
-          <OwnerDetailsItem obj={nns} />
+          <DescriptionListGroup>
+            <DetailItem header={t('Name')} description={nns?.metadata?.name} />
+            <DetailItem
+              description={
+                <MetadataLabels labels={nns?.metadata?.labels} model={NodeNetworkStateModel} />
+              }
+              header={t('Labels')}
+              isEdit
+              onEditClick={launchLabelsModal}
+              showEditOnTitle
+            />
+            <DetailItem
+              description={annotationsText}
+              header={t('Annotations')}
+              isEdit
+              onEditClick={launchAnnotationsModal}
+            />
+            <DetailItem
+              description={<Timestamp timestamp={nns?.metadata?.creationTimestamp} />}
+              header={t('Created at')}
+            />
+            <OwnerDetailsItem obj={nns} />
+          </DescriptionListGroup>
         </DescriptionList>
       </PageSection>
     </>

@@ -29,8 +29,8 @@ const PolicyPageTitle: FC<PolicyPageTitleProps> = ({ policy, name }) => {
 
   return (
     <>
-      <div className="pf-v5-c-page__main-breadcrumb">
-        <Breadcrumb className="pf-v5-c-breadcrumb co-breadcrumb">
+      <div className="pf-v6-c-page__main-breadcrumb">
+        <Breadcrumb className="pf-v6-c-breadcrumb co-breadcrumb">
           <BreadcrumbItem>
             <Link to={getResourceUrl({ model: NodeNetworkConfigurationPolicyModel })}>
               {t(NodeNetworkConfigurationPolicyModel.label)}

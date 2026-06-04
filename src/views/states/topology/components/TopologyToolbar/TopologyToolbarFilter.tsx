@@ -1,4 +1,4 @@
-import React, { ChangeEvent, Dispatch, FC, MouseEvent, SetStateAction, useState } from 'react';
+import React, { Dispatch, FC, SetStateAction, useState } from 'react';
 
 import {
   MenuToggle,
@@ -27,23 +27,23 @@ const TopologyToolbarFilter: FC<TopologyToolbarFilterProps> = ({
   const [isNodeFilterExpanded, setIsNodeFilterExpanded] = useState(false);
 
   const onClearAllFilters = () => setSelectedNodeFilters([]);
-  const onNodeFilterSelect = (event: MouseEvent | ChangeEvent, selection: string) => {
-    const checked = (event.target as HTMLInputElement).checked;
+  const onNodeFilterSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, selection: string | number | undefined) => {
+    if (selection === undefined) return;
+    const selectionStr = String(selection);
     setSelectedNodeFilters((prevFilters) => {
-      if (checked) {
-        return [...prevFilters, selection];
+      if (prevFilters.includes(selectionStr)) {
+        return prevFilters.filter((value) => value !== selectionStr);
       }
-
-      return prevFilters.filter((value) => value !== selection);
+      return [...prevFilters, selectionStr];
     });
   };
   return (
     <ToolbarFilter
-      chips={selectedNodeFilters}
-      deleteChip={(_, chip) =>
+      labels={selectedNodeFilters}
+      deleteLabel={(_, chip) =>
         setSelectedNodeFilters(selectedNodeFilters.filter((filter) => filter !== chip))
       }
-      deleteChipGroup={onClearAllFilters}
+      deleteLabelGroup={onClearAllFilters}
       categoryName="nodes"
     >
       <Select
@@ -54,8 +54,8 @@ const TopologyToolbarFilter: FC<TopologyToolbarFilterProps> = ({
             onClick={() => setIsNodeFilterExpanded(!isNodeFilterExpanded)}
             isExpanded={isNodeFilterExpanded}
             className="topology-filter__toggle"
+            icon={<FilterIcon className="topology-filter__icon" />}
           >
-            <FilterIcon className="topology-filter__icon" />
             {t('Filter')}
           </MenuToggle>
         )}

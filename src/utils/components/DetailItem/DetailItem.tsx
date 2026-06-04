@@ -84,9 +84,9 @@ const DetailItem: FC<DetailItemProps> = ({
                 isInline
                 onClick={onEditClick}
                 variant={ButtonVariant.link}
+                icon={<PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />}
               >
                 {t('Edit')}
-                <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
               </Button>
             </FlexItem>
           )}

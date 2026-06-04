@@ -12,9 +12,8 @@ import {
   EmptyState,
   EmptyStateActions,
   EmptyStateBody,
-  EmptyStateIcon,
+  EmptyStateFooter,
   EmptyStateVariant,
-  Title,
 } from '@patternfly/react-core';
 import ExternalLinkSquareAltIcon from '@patternfly/react-icons/dist/esm/icons/external-link-square-alt-icon';
 
@@ -26,43 +25,44 @@ const PolicyListEmptyState: FC = () => {
   const { t } = useNMStateTranslation();
   const history = useHistory();
   return (
-    <EmptyState variant={EmptyStateVariant.lg}>
-      <EmptyStateIcon
-        icon={() => <img src={EmptyPolicyStateImage} className="policy-empty-state-icon" />}
-      />
-      <Title headingLevel="h4" size="lg">
-        {t('No node network configuration policies defined yet')}
-      </Title>
+    <EmptyState
+      variant={EmptyStateVariant.lg}
+      headingLevel="h4"
+      icon={() => <img src={EmptyPolicyStateImage} className="policy-empty-state-icon" />}
+      titleText={t('No node network configuration policies defined yet')}
+    >
       <EmptyStateBody>
         <Trans t={t} ns="plugin__nmstate-console-plugin">
           Click <strong>Create NodeNetworkConfigurationPolicy</strong> to create your first policy
         </Trans>
       </EmptyStateBody>
-      <EmptyStateActions>
-        <Button
-          variant={ButtonVariant.primary}
-          onClick={() =>
-            history.push(
-              `${getResourceUrl({
-                model: NodeNetworkConfigurationPolicyModel,
-              })}~new/form`,
-            )
-          }
-        >
-          {t('Create NodeNetworkConfigurationPolicy')}
-        </Button>
-      </EmptyStateActions>
-      <EmptyStateActions>
-        <Button
-          variant={ButtonVariant.link}
-          icon={<ExternalLinkSquareAltIcon />}
-          iconPosition="right"
-        >
-          <a href={NODE_NETWORK_POLICY_DOCUMENTATION_URL} target="_blank" rel="noopener noreferrer">
-            {t('View documentation')}
-          </a>
-        </Button>
-      </EmptyStateActions>
+      <EmptyStateFooter>
+        <EmptyStateActions>
+          <Button
+            variant={ButtonVariant.primary}
+            onClick={() =>
+              history.push(
+                `${getResourceUrl({
+                  model: NodeNetworkConfigurationPolicyModel,
+                })}~new/form`,
+              )
+            }
+          >
+            {t('Create NodeNetworkConfigurationPolicy')}
+          </Button>
+        </EmptyStateActions>
+        <EmptyStateActions>
+          <Button
+            variant={ButtonVariant.link}
+            icon={<ExternalLinkSquareAltIcon />}
+            iconPosition="right"
+          >
+            <a href={NODE_NETWORK_POLICY_DOCUMENTATION_URL} target="_blank" rel="noopener noreferrer">
+              {t('View documentation')}
+            </a>
+          </Button>
+        </EmptyStateActions>
+      </EmptyStateFooter>
     </EmptyState>
   );
 };

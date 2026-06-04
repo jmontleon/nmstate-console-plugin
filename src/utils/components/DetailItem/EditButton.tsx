@@ -19,10 +19,10 @@ const EditButton: FC<EditButtonProps> = ({ children, onEditClick, isEditable, te
     isDisabled={!isEditable}
     isInline
     variant={ButtonVariant.link}
+    icon={<PencilAltIcon className="co-icon-space-l" />}
   >
     <Flex>
       {children}
-      <PencilAltIcon className="co-icon-space-l" />
     </Flex>
   </Button>
 );

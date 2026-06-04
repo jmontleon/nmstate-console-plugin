@@ -81,9 +81,8 @@ const PolicyInterfacesExpandable: FC<PolicyInterfacesExpandableProps> = ({
                         aria-label={t('Remove')}
                         isDisabled={Boolean(interfaceCreated)}
                         onClick={() => removeInterface(index)}
-                      >
-                        <MinusCircleIcon />
-                      </Button>
+                        icon={<MinusCircleIcon />}
+                      />
                     </span>
                   </Tooltip>
                 }

@@ -6,14 +6,16 @@ import { RedExclamationCircleIcon } from '@openshift-console/dynamic-plugin-sdk'
 import {
   ExpandableSection,
   Modal,
+  ModalBody,
+  ModalHeader,
   Tab,
   Tabs,
   TabTitleIcon,
   TabTitleText,
 } from '@patternfly/react-core';
 import { CheckIcon, CloseIcon, HourglassHalfIcon, InProgressIcon } from '@patternfly/react-icons';
-import { global_danger_color_200 as dangerColor } from '@patternfly/react-tokens/dist/js/global_danger_color_200';
-import { global_success_color_200 as successColor } from '@patternfly/react-tokens/dist/js/global_success_color_200';
+import { t_global_color_status_danger_200 as dangerColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_danger_200';
+import { t_global_color_status_success_200 as successColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_success_200';
 import { V1beta1NodeNetworkConfigurationEnactment, V1NodeNetworkConfigurationPolicy } from '@types';
 
 import { categorizeEnactments, findConditionType } from '../utils';
@@ -87,8 +89,9 @@ const PolicyEnactmentsDrawer: FC<PolicyEnactmentsDrawerProps> = ({
       isOpen={!!selectedPolicy}
       onClose={onClose}
       disableFocusTrap
-      header={<h2>{t('Matched nodes summary')}</h2>}
     >
+      <ModalHeader title={t('Matched nodes summary')} />
+      <ModalBody>
       <div className="modal-body modal-body-border modal-body-content">
         <Tabs
           activeKey={selectedTab}
@@ -124,6 +127,7 @@ const PolicyEnactmentsDrawer: FC<PolicyEnactmentsDrawerProps> = ({
           ))}
         </Tabs>
       </div>
+      </ModalBody>
     </Modal>
   );
 };

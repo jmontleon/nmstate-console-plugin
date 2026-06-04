@@ -26,6 +26,7 @@ const OwnerDetailsItem: FC<OwnerDetailsItemProps> = ({ obj }) => {
     <DescriptionListGroup className="pf-c-description-list__group">
       <DescriptionListTermHelpText className="pf-c-description-list__term">
         <Popover
+          appendTo="inline"
           bodyContent={
             <Trans t={t}>
               <div>

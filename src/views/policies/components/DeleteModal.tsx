@@ -15,6 +15,9 @@ import {
   ButtonVariant,
   FormGroup,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   Stack,
   StackItem,
   TextInput,
@@ -61,9 +64,42 @@ const DeleteModal: FC<DeleteModalProps> = ({ closeModal, isOpen, policy }) => {
       onClose={closeModal}
       variant="medium"
       position="top"
-      title={t('Delete NodeNetworkConfigurationPolicy?')}
-      titleIconVariant="warning"
-      footer={
+      isOpen={isOpen}
+      id="delete-modal"
+    >
+      <ModalHeader
+        title={t('Delete NodeNetworkConfigurationPolicy?')}
+        titleIconVariant="warning"
+      />
+      <ModalBody>
+        <form id="delete-policy-form">
+          <p className="pf-u-mb-sm">
+            <Trans t={t} ns="plugin__nmstate-console-plugin">
+              Deleting the node network policy that added an interface does not change the
+              configuration of the policy on the node. To remove the instances of the policy from the
+              nodes, you must manually set each interface to <code>absent</code> in the{' '}
+              <code>Edit</code> action.
+              <ExternalLink href="https://docs.openshift.com/container-platform/4.12/networking/k8s_nmstate/k8s-nmstate-updating-node-network-config.html#virt-removing-interface-from-nodes_k8s_nmstate-updating-node-network-config" />
+            </Trans>
+          </p>
+          <p className="pf-u-mb-md pf-u-mt-sm">
+            <Trans t={t} ns="plugin__nmstate-console-plugin">
+              Confirm deletion by typing <strong>{{ name: policy?.metadata?.name }}</strong> below:
+            </Trans>
+          </p>
+          <FormGroup fieldId="text-confirmation">
+            <TextInput
+              id="text-confirmation"
+              className="pf-v6-c-form-control "
+              aria-label={t('Enter name')}
+              placeholder={t('Enter name')}
+              value={inputValue}
+              onChange={(_, value) => setInputValue(value)}
+            />
+          </FormGroup>
+        </form>
+      </ModalBody>
+      <ModalFooter>
         <Stack className="pf-u-flex-fill" hasGutter>
           {error && (
             <StackItem>
@@ -103,36 +139,7 @@ const DeleteModal: FC<DeleteModalProps> = ({ closeModal, isOpen, policy }) => {
             </ActionList>
           </StackItem>
         </Stack>
-      }
-      isOpen={isOpen}
-      id="delete-modal"
-    >
-      <form id="delete-policy-form">
-        <p className="pf-u-mb-sm">
-          <Trans t={t} ns="plugin__nmstate-console-plugin">
-            Deleting the node network policy that added an interface does not change the
-            configuration of the policy on the node. To remove the instances of the policy from the
-            nodes, you must manually set each interface to <code>absent</code> in the{' '}
-            <code>Edit</code> action.
-            <ExternalLink href="https://docs.openshift.com/container-platform/4.12/networking/k8s_nmstate/k8s-nmstate-updating-node-network-config.html#virt-removing-interface-from-nodes_k8s_nmstate-updating-node-network-config" />
-          </Trans>
-        </p>
-        <p className="pf-u-mb-md pf-u-mt-sm">
-          <Trans t={t} ns="plugin__nmstate-console-plugin">
-            Confirm deletion by typing <strong>{{ name: policy?.metadata?.name }}</strong> below:
-          </Trans>
-        </p>
-        <FormGroup fieldId="text-confirmation">
-          <TextInput
-            id="text-confirmation"
-            className="pf-v5-c-form-control "
-            aria-label={t('Enter name')}
-            placeholder={t('Enter name')}
-            value={inputValue}
-            onChange={(_, value) => setInputValue(value)}
-          />
-        </FormGroup>
-      </form>
+      </ModalFooter>
     </Modal>
   );
 };

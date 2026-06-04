@@ -64,9 +64,9 @@ const InterfacesTypeSection: FC<InterfacesTypeSectionProps> = memo(
                   variant={ButtonVariant.link}
                   onClick={() => setSelectedInterfaceName(nodeNetworkState, iface)}
                   data-test={`${interfaceType}-${iface.name}-open-drawer`}
+                  icon={<Icon className="interfaces-table__interfaces-expandable-row__status-icon" />}
                 >
                   {iface.name}
-                  <Icon className="interfaces-table__interfaces-expandable-row__status-icon" />
                 </Button>
               </Td>
               <Td>

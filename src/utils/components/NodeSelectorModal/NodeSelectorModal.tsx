@@ -17,6 +17,8 @@ import {
   ButtonVariant,
   Form,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 import { V1beta1NodeNetworkConfigurationEnactment, V1NodeNetworkConfigurationPolicy } from '@types';
@@ -106,49 +108,51 @@ const NodeSelectorModal: FC<NodeSelectorModalProps> = ({ policy, isOpen, onClose
       isOpen={isOpen}
       variant={ModalVariant.small}
       className="ocs-modal"
-      title={t('Node Selector')}
     >
-      <Form>
-        <LabelsList model={nodes?.length !== 0 && NodeModel} onLabelAdd={onSelectorLabelAdd}>
-          {selectorLabels.length > 0 && (
-            <>
-              {selectorLabels.map((label) => (
-                <LabelRow
-                  key={label.id}
-                  label={label}
-                  onChange={onLabelChange}
-                  onDelete={onLabelDelete}
-                />
-              ))}
-            </>
+      <ModalHeader title={t('Node Selector')} />
+      <ModalBody>
+        <Form>
+          <LabelsList model={nodes?.length !== 0 && NodeModel} onLabelAdd={onSelectorLabelAdd}>
+            {selectorLabels.length > 0 && (
+              <>
+                {selectorLabels.map((label) => (
+                  <LabelRow
+                    key={label.id}
+                    label={label}
+                    onChange={onLabelChange}
+                    onDelete={onLabelDelete}
+                  />
+                ))}
+              </>
+            )}
+          </LabelsList>
+          {nodes.length !== 0 && (
+            <NodeCheckerAlert
+              qualifiedNodes={selectorLabels?.length === 0 ? nodes : qualifiedNodes}
+              nodesLoaded={nodesLoaded && enactmentsLoaded}
+            />
           )}
-        </LabelsList>
-        {nodes.length !== 0 && (
-          <NodeCheckerAlert
-            qualifiedNodes={selectorLabels?.length === 0 ? nodes : qualifiedNodes}
-            nodesLoaded={nodesLoaded && enactmentsLoaded}
-          />
-        )}
 
-        {nodeAlreadyCovered && (
-          <Alert
-            variant={AlertVariant.warning}
-            isInline
-            title={t('This node already has a policy matching it')}
-          >
-            {t('Remove all dependencies between the new and existing polices')}
-          </Alert>
-        )}
+          {nodeAlreadyCovered && (
+            <Alert
+              variant={AlertVariant.warning}
+              isInline
+              title={t('This node already has a policy matching it')}
+            >
+              {t('Remove all dependencies between the new and existing polices')}
+            </Alert>
+          )}
 
-        <ActionGroup className="pf-v5-c-form">
-          <Button type={ButtonType.submit} variant={ButtonVariant.primary} onClick={onSave}>
-            {t('Save')}
-          </Button>
-          <Button type={ButtonType.button} variant={ButtonVariant.secondary} onClick={onClose}>
-            {t('Cancel')}
-          </Button>
-        </ActionGroup>
-      </Form>
+          <ActionGroup className="pf-v6-c-form">
+            <Button type={ButtonType.submit} variant={ButtonVariant.primary} onClick={onSave}>
+              {t('Save')}
+            </Button>
+            <Button type={ButtonType.button} variant={ButtonVariant.secondary} onClick={onClose}>
+              {t('Cancel')}
+            </Button>
+          </ActionGroup>
+        </Form>
+      </ModalBody>
     </Modal>
   );
 };
